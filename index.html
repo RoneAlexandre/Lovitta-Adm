@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lovitta Pratas</title>
+<meta name="claude:search" content="Planilha online para ourivesaria: catálogo de peças com cálculo de preço, registro de vendas e divisão automática do dinheiro por destino.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Caprasimo&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="topo">
+  <img src="img/logo.png" alt="Lovittà Pratas">
+</header>
+<h1>Lovita Pratas: planilha da loja</h1>
+<nav id="nav"></nav>
+<p id="msg" role="status">Carregando seus dados…</p>
+
+<section id="s0"><form class="form" id="fp">
+<label>Nome da peça<input name="nome" required></label>
+<label>Peso da resina (g)<input name="resina" inputmode="decimal"></label>
+<label>Peso da prata (g)<input name="metal" inputmode="decimal"></label>
+<label>Pedra<span class="row"><select id="pn"></select><input id="pq" inputmode="numeric" value="1" aria-label="Quantidade"><button type="button" id="padd">Somar</button></span></label>
+<label>Outras pedras (R$)<input name="extra" inputmode="decimal"></label>
+<label>Preço que defini (R$)<input name="meu" inputmode="decimal"></label>
+<label class="ck"><input type="checkbox" name="tarraxa">Leva tarraxa</label>
+<label class="ck"><input type="checkbox" name="corrente">Leva corrente</label>
+<div class="full" id="plist"></div>
+<div class="full"><button class="p">Salvar peça</button> <button type="reset">Limpar</button></div>
+</form><div class="wrap"><table id="tp"></table></div></section>
+
+<section id="s1"><form class="form" id="fv">
+<label>Nome do cliente<input name="cliente" required></label>
+<label>Data<input type="date" name="data" required></label>
+<label>Peça<span class="row"><select id="vn"></select><input id="vq" inputmode="numeric" value="1" aria-label="Quantidade"><button type="button" id="vadd">Somar</button></span></label>
+<div class="full" id="vlist"></div>
+<label>Valor total (R$)<input name="total" inputmode="decimal"></label>
+<label>Valor com desconto e taxas (R$)<input name="liq" inputmode="decimal"></label>
+<label>Frete (R$)<input name="frete" inputmode="decimal"></label>
+<label>Embalagem (R$)<input name="emb" inputmode="decimal" placeholder="automático"></label>
+<div class="full"><button class="p">Salvar venda</button> <button type="reset">Limpar</button></div>
+</form><p><label>Mês<select class="mes"></select></label></p><div class="wrap"><table id="tv"></table></div></section>
+
+<section id="s2"><p><label>Mês<select class="mes"></select></label></p><div class="wrap"><table id="td"></table></div><p>Soma apenas as vendas com o valor com desconto e taxas preenchido.</p></section>
+
+<section id="s3"><form class="form" id="fa"><div class="full" id="campos" style="display:contents"></div><div class="full"><button class="p">Salvar ajustes</button> Valem para peças e vendas novas. Vendas já salvas não mudam.</div></form><details>
+  <summary>Cópia de segurança</summary>
+  <div class="backup" id="backup" hidden>
+    <button id="exp">Baixar cópia dos dados</button>
+    <label>Restaurar cópia<input type="file" id="imp" accept=".json"></label>
+  </div>
+</details></section>
+
+<script src="dados-iniciais.js"></script>
+<script src="app.js"></script>
+<script src="revenda.js"></script>
+</body></html>

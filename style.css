@@ -1,0 +1,63 @@
+:root{--bg:#fff5fb;--card:#fff;--ink:#3a1530;--mut:#7d5571;--line:#f6cbe6;--acc:#c4187f;--tint:#ffe3f4;--head:#f8dcff;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d0f19;--card:#2a1724;--ink:#fdeef7;--mut:#d3a9c4;--line:#57304a;--acc:#ff85d0;--tint:#4a2039;--head:#43234a;color-scheme:dark}
+}
+:root[data-theme=dark]{--bg:#1d0f19;--card:#2a1724;--ink:#fdeef7;--mut:#d3a9c4;--line:#57304a;--acc:#ff85d0;--tint:#4a2039;--head:#43234a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px Figtree,system-ui,sans-serif;padding:16px}
+h1{font:400 28px Caprasimo,Georgia,serif;margin:0 0 12px}
+h2{font:400 20px Caprasimo,Georgia,serif}
+nav{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:14px}
+button{font:600 14px Figtree,system-ui,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 12px;cursor:pointer}
+button.p{background:var(--acc);border-color:var(--acc);color:var(--card)}
+nav button{border:0;background:none;border-bottom:3px solid transparent;border-radius:0}
+nav button.on{border-color:var(--acc);color:var(--acc)}
+.form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-bottom:14px}
+label{display:grid;gap:4px;color:var(--mut);font-size:13px}
+label.ck{display:flex;align-items:center;gap:8px}
+input,select{font:16px Figtree,system-ui,sans-serif;padding:8px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+label.ck input{width:auto}
+.full{grid-column:1/-1}
+.row{display:flex;gap:6px}
+.row input{max-width:80px}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+th{background:var(--head);font-size:13px}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+th:first-child{background:var(--head)}
+.hi{background:var(--tint)}
+.warn{color:var(--acc);font-weight:600}
+section{display:none}
+section.on{display:block}
+
+.topo{background:#ff66c4 url(img/ondas.jpg) center/cover;border-radius:20px;padding:22px 12px;display:flex;justify-content:center;margin-bottom:14px}
+.marca{background:#fff;border-radius:999px;padding:12px 30px 8px;text-align:center}
+.marca img{display:block;width:min(230px,55vw)}
+.marca span{font-size:12px;letter-spacing:.5em;color:#c4187f}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+nav{overflow-x:auto;border-bottom-color:#56b697}
+nav button.on{border-color:#ff5705}
+.backup{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+@media(max-width:480px){body{padding:10px}
+.form{grid-template-columns:1fr 1fr}
+}
+
+/* Cor de fundo (o site fica claro também no modo escuro) */
+:root:root:root{--bg:#F2EEEB;--card:#fff;--ink:#3a1530;--mut:#7d5571;--line:#f6cbe6;--acc:#c4187f;--tint:#ffe3f4;--head:#f8dcff;color-scheme:light}
+
+/* Remove a linha verde do menu */
+nav{border-bottom:0}
+
+/* Somente o logotipo */
+.topo{background:none;padding:8px 0;border-radius:0}
+.topo img{display:block;width:min(260px,65vw)}
+
+/* Campos Peça e Pedra */
+label:has(.row){grid-column:1/-1;max-width:560px}
+.row{flex-wrap:wrap}
+.row select{flex:1 1 280px;width:auto}
+.row input{flex:0 0 72px}
+@media(max-width:600px){
+  .row select{flex-basis:100%}
+  .row input,.row button{flex:1;max-width:none}
+}
