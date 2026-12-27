@@ -18,7 +18,6 @@
 <label>Peso da resina (g)<input name="resina" inputmode="decimal"></label>
 <label>Peso da prata (g)<input name="metal" inputmode="decimal"></label>
 <label>Pedra<span class="row"><select id="pn"></select><input id="pq" inputmode="numeric" value="1" aria-label="Quantidade"><button type="button" id="padd">Somar</button></span></label>
-<label>Outras pedras (R$)<input name="extra" inputmode="decimal"></label>
 <label>Preço que defini (R$)<input name="meu" inputmode="decimal"></label>
 <label class="ck"><input type="checkbox" name="tarraxa">Leva tarraxa</label>
 <label class="ck"><input type="checkbox" name="corrente">Leva corrente</label>
@@ -48,6 +47,8 @@
   </div>
 </details></section>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="nuvem.js"></script>
 <script src="dados-iniciais.js"></script>
 <script src="app.js"></script>
 <script src="revenda.js"></script>

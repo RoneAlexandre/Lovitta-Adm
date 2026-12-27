@@ -1,4 +1,3 @@
-// Cadastro de pedras. Carregar no index.html DEPOIS do app.js (e do revenda.js).
 let editPedra=null,listaAtual='';
 const caixa=document.createElement('div');
 caixa.innerHTML=`<h2>Pedras</h2><form class="form" id="fpe">
@@ -13,7 +12,6 @@ const usada=n=>P.some(p=>(p.pedras||[]).some(x=>x[0]===n));
 const gravaPedras=lista=>save('pedras',{t:'s',lista});
 const listar=()=>Object.entries(stones).map(([n,v])=>({n,v}));
 
-// Lê a lista salva no navegador e atualiza a tabela e o campo "Pedra"
 function carregaPedras(){
   let salvo;try{salvo=JSON.parse(localStorage.getItem('lovitta-dados'))?.pedras}catch(e){}
   if(salvo){Object.keys(stones).forEach(k=>delete stones[k]);salvo.lista.forEach(x=>stones[x.n]=x.v)}

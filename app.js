@@ -50,7 +50,7 @@ const nomeMes=m=>{const[a,n]=m.split('-');return new Date(a,n-1,1).toLocaleDateS
 F.onreset=()=>{pst=[];editP=null;drawP()};
 V.onreset=()=>{items=[];editV=null;drawV();setTimeout(()=>V.data.value=today())};
 F.onsubmit=async e=>{e.preventDefault();const nome=F.nome.value.trim();if(P.some(p=>p.nome===nome&&p.id!==editP))return $('msg').textContent='Já existe uma peça com esse nome.';
-if(await save(editP||'p'+Date.now(),{t:'p',nome,resina:num(F.resina.value),metal:num(F.metal.value),extra:num(F.extra.value),meu:num(F.meu.value),tarraxa:F.tarraxa.checked,corrente:F.corrente.checked,pedras:pst.map(([n,q])=>({n,q}))}))F.reset()};
+if(await save(editP||'p'+Date.now(),{t:'p',nome,resina:num(F.resina.value),metal:num(F.metal.value),extra:pst.length?0:(P.find(p=>p.id===editP)?.extra||0),meu:num(F.meu.value),tarraxa:F.tarraxa.checked,corrente:F.corrente.checked,pedras:pst.map(([n,q])=>({n,q}))}))F.reset()};
 V.onsubmit=async e=>{e.preventDefault();if(!items.length)return $('msg').textContent='Some ao menos uma peça à venda.';
 const old=S.find(v=>v.id===editV),same=old&&JSON.stringify(old.itens)===JSON.stringify(items);let cu,fx,n=0;
 if(same){cu=old.cu;fx={...old.fx}}else{cu={};fx={};MAT.forEach(k=>cu[k]=0);for(const[nm,q]of items){const p=P.find(p=>p.nome===nm);if(!p)return $('msg').textContent='Peça não encontrada no catálogo: '+nm;const c=cost(p);MAT.forEach(k=>cu[k]+=c[k]*q)}}
@@ -60,7 +60,7 @@ if(await save(editV||'v'+Date.now(),{t:'v',cliente:V.cliente.value.trim(),data:V
 $('fa').onsubmit=async e=>{e.preventDefault();const d={t:'c'};Object.keys(DEF).forEach(k=>d[k]=num(e.target[k].value));if(Math.abs(d.anu+d.car+d.eu-100)>.01)return $('msg').textContent='Anúncios, cartão e você precisam somar 100%.';await save('ajustes',d)};
 document.addEventListener('click',async e=>{const b=e.target,d=b.dataset;
 if(d.d){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmar exclusão';return}try{await col.doc(d.d).delete()}catch(x){fail()}}
-if(d.t==='p'){const p=P.find(p=>p.id===d.e);F.reset();editP=p.id;['nome','resina','metal','extra','meu'].forEach(k=>F[k].value=k==='nome'?p.nome:show(p[k]));F.tarraxa.checked=p.tarraxa;F.corrente.checked=p.corrente;pst=p.pedras.map(x=>[...x]);drawP();F.scrollIntoView()}
+if(d.t==='p'){const p=P.find(p=>p.id===d.e);F.reset();editP=p.id;['nome','resina','metal','meu'].forEach(k=>F[k].value=k==='nome'?p.nome:show(p[k]));F.tarraxa.checked=p.tarraxa;F.corrente.checked=p.corrente;pst=p.pedras.map(x=>[...x]);drawP();F.scrollIntoView()}
 if(d.t==='v'){const v=S.find(v=>v.id===d.e);V.reset();editV=v.id;items=v.itens.map(x=>[...x]);V.cliente.value=v.cliente;V.data.value=v.data;V.total.value=br(v.total);V.liq.value=v.liq===''?'':br(v.liq);V.frete.value=show(v.frete);V.emb.value=br(v.fx.emb);setTimeout(()=>V.data.value=v.data);drawV();V.scrollIntoView()}});
 
 [['Vendas',1],['Destinos',2],['Peças',0],['Ajustes',3]].forEach(([nome,s])=>{
@@ -73,8 +73,6 @@ if(d.t==='v'){const v=S.find(v=>v.id===d.e);V.reset();editV=v.id;items=v.itens.m
   $('nav').append(b);
 });
 $('nav').firstChild.click();V.data.value=today();fillCfg();draw();
-$('nav').firstChild.click();V.data.value=today();fillCfg();draw();
-// Fora do Claude, os dados ficam salvos só neste navegador (localStorage).
 function local(){const K='lovitta-dados';let dados,aviso;
 try{dados=JSON.parse(localStorage.getItem(K))}catch(e){}
 dados=dados||{...window.DADOS_INICIAIS};
@@ -86,7 +84,7 @@ $('imp').onchange=async e=>{try{const n=JSON.parse(await e.target.files[0].text(
 return{doc:id=>({set:async d=>{dados[id]=d;grava()},delete:async()=>{delete dados[id];grava()}}),onSnapshot:f=>{aviso=f;emit()}}}
 (async()=>{if(window.claude){const db=await window.claude.use('db'),user=await window.claude.use('user');
 if(!db||!user)return $('msg').textContent='Abra esta página conectado à sua conta para carregar e salvar os dados.';
-col=db.collection('data/users/'+await user.id())}else col=local();
+col=db.collection('data/users/'+await user.id())}else col=await nuvem();
 col.onSnapshot(s=>{P=[];S=[];s.docs.forEach(x=>{const d={...x.data(),id:x.id};const pair=a=>(a||[]).map(i=>[i.n,i.q]);
 if(d.t==='p'){d.pedras=pair(d.pedras);P.push(d)}else if(d.t==='v'){d.itens=pair(d.itens);S.push(d)}else if(d.t==='c'){cfg={...DEF,...d};if(!$('fa').contains(document.activeElement))fillCfg()}});
 P.sort((a,b)=>a.nome.localeCompare(b.nome));draw();$('msg').textContent=''},()=>$('msg').textContent='Não consegui carregar os dados. Abra a página de novo.')})();
