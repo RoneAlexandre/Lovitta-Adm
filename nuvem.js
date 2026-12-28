@@ -1,4 +1,4 @@
-// Guarda os dados no Supabase. Carregar no index.html ANTES do app.js.
+// Guarda os dados no Supabase. Login e banco de dados. Carregar antes do app.js.
 const SUPA_URL='https://cprkwqffemxjfnlpkbmn.supabase.co';
 const SUPA_KEY='sb_publishable_ATN3tSJytAtd6psPEshYqg_vLo9l439'; // chave pública
 
@@ -6,9 +6,6 @@ async function nuvem(){
   const aviso=t=>document.getElementById('msg').textContent=t;
   if(!window.supabase){aviso('Sem conexão com o Supabase. Verifique a internet e abra de novo.');throw new Error('supabase')}
   const sb=window.supabase.createClient(SUPA_URL,SUPA_KEY);
-
-  // Guarda uma cópia do que já existia neste aparelho, antes de usar a nuvem
-  if(!localStorage.getItem('lovitta-antigo'))localStorage.setItem('lovitta-antigo',localStorage.getItem('lovitta-dados')||'{}');
 
   // Tela de login
   let {data:{session}}=await sb.auth.getSession();
@@ -45,18 +42,10 @@ async function nuvem(){
     if(linhas.length)confere(await tabela().upsert(linhas,{onConflict:'user_id,id'}));
   };
   const emitir=()=>{
-    localStorage.setItem('lovitta-dados',JSON.stringify(dados)); // o pedras.js lê daqui
     ouvinte({docs:Object.entries(dados).map(([id,d])=>({id,data:()=>d}))});
   };
 
-  try{
-    await baixar();
-    if(!Object.keys(dados).length){ // primeira vez: sobe o que este aparelho já tinha
-      let antigo=JSON.parse(localStorage.getItem('lovitta-antigo'));
-      if(!Object.keys(antigo).length)antigo=window.DADOS_INICIAIS||{};
-      await enviar(antigo);dados={...antigo};
-    }
-  }catch(e){aviso('Não consegui carregar os dados: '+e.message);throw e}
+  try{await baixar()}catch(e){aviso('Não consegui carregar os dados: '+e.message);throw e}
 
   // Cópia de segurança e saída
   const caixa=document.getElementById('backup');
@@ -70,7 +59,7 @@ async function nuvem(){
       }catch(x){aviso('Não consegui restaurar esse arquivo.')}
     };
     const sair=document.createElement('button');sair.type='button';sair.textContent='Sair da conta';
-    sair.onclick=async()=>{await sb.auth.signOut();localStorage.removeItem('lovitta-dados');location.reload()};
+    sair.onclick=async()=>{await sb.auth.signOut();location.reload()};
     caixa.append(sair);
   }
 
